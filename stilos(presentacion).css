@@ -1,0 +1,643 @@
+:root {
+    --blanco: #FFFFFF; 
+    --azul:#1D3557;
+    --azul-hover:#142843;
+    --azul-active:#0C1B30;
+    --opciones-hover:#142843;
+    --opciones-active:#14243B;
+    --naranja-pastel: #FFB380;
+    --naranja: #E87524;
+    --gris-claro: #F1F3F5;
+}
+html {
+    font-size: 62.5%;
+    box-sizing: border-box;
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+body {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center; 
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-image: url("Fondo_2.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.pie-pagina {
+    position: relative;
+    z-index: 1;
+    background-color: #1D3557; /* O el color sólido que uses en tu pie de página */
+}
+
+}
+/* Encabezado */
+.encabezado {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+}
+/* Menú desplegable */
+.menu-desplegable {
+    position: fixed;
+    top: 15px;
+    left: 10px;
+    z-index: 1002;
+    transition: left 0.4s ease,
+                top 0.4s ease,
+                transform 0.3s ease;
+}
+
+/* Botón desplazado al encabezado del panel */
+.menu-desplegable.abierto {
+    top: 25px;
+    left: calc(70vw - 65px);
+}
+
+/* Menú oculto al bajar el scroll */
+.menu-desplegable.oculto {
+    transform: translateY(-150%);
+}
+.menu {
+    background-color: #1D3557;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    transition: transform 0.15s ease,
+                background-color 0.15s ease;
+    position: relative;
+    z-index: 1002;
+}
+/* Hover en PC */
+@media (hover: hover) {
+    .menu:hover {
+        background-color: #142843;
+        transform: translateY(-2px);
+    }
+}
+.menu:active {
+    transform: scale(0.94);
+    background-color: #0C1B30;
+}
+/* Cuando el menú está abierto y el botón es una X */
+.menu.activo {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 12px 0;
+    font-size: 16px;
+    border-radius: 0;
+}
+.icono-menu {
+    width: 22px;
+    height: 18px;
+    position: relative;
+    display: inline-block;
+}
+.icono-menu span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #FFFFFF;
+    border-radius: 5px;
+    transition: transform 0.6s ease,
+                top 0.6s ease,
+                opacity 0.4s ease;
+}
+/* Posición de las tres líneas */
+.icono-menu span:nth-child(1) {
+    top: 0;
+}
+.icono-menu span:nth-child(2) {
+    top: 7px;
+}
+.icono-menu span:nth-child(3) {
+    top: 14px;
+}
+/* Transformación a X */
+.menu.activo .icono-menu span:nth-child(1) {
+    top: 7px;
+    transform: rotate(45deg);
+}
+.menu.activo .icono-menu span:nth-child(2) {
+    opacity: 0;
+}
+.menu.activo .icono-menu span:nth-child(3) {
+    top: 7px;
+    transform: rotate(-45deg);
+}
+/* Fondo oscuro */
+.fondo-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+    transition: opacity 0.35s ease,
+                visibility 0.35s ease;
+}
+/* Fondo visible */
+.fondo-menu.activo {
+    opacity: 1;
+    visibility: visible;
+}
+/* Panel lateral */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    max-width: 380px;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #1D3557;
+    z-index: 1001;
+    padding: 25px;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+
+left: 0;
+transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Panel abierto */
+.menu-lateral.activo {
+    transform: translateX(0);
+}
+/* Encabezado del menú */
+.titulo-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+    min-height: 55px;
+}
+/* Texto MENÚ */
+.titulo-menu h2 {
+    color: #FFFFFF;
+    font-size: 2.5rem;
+    margin: 0;
+}
+/* Opciones */
+.enlaces-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.enlaces-menu a {
+    display: block;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 16px 10px;
+    border-radius: 12px;
+    text-align: left;
+    transition: background-color 0.2s ease,
+                transform 0.15s ease,
+                padding-left 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.enlaces-menu a:active {
+    background-color: #14243B;
+    transform: scale(0.97);
+}
+.contacto-menu {
+    display: flex;
+    align-items: left;
+    gap: 25px;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contacto-icono {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #f8fafc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f8fafc;
+    background-color: white;
+    text-decoration: none;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.contacto-icono:hover {
+    transform: translateY(-3px);
+}
+
+.contacto-icono.whatsapp {
+    color: white;
+    transform: translateY(-3px);
+}
+/* Imagen principal */
+.hero {
+    width: 100%;
+    background-color: var(--azul);
+}
+.hero-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+/* Acciones debajo de la imagen */
+.hero-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 20px 36px;
+    color: var(--azul);
+    text-align: center;
+    
+  
+}
+.hero-acciones h1 {
+    margin: 0;
+    font-size: 2.8rem;
+}
+.hero-acciones p {
+    max-width: 600px;
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.5;
+}
+/* Botones de la portada */
+.hero-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+.boton-hero {
+    display: inline-block;
+    border: none;
+    border-radius: 15px;
+    padding: 15px 25px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    background-color: var(--azul);
+    color: var(--blanco);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+@media (hover: hover) {
+    .boton-hero:hover {
+        background-color: var(--azul-hover);
+        transform: translateY(-2px);
+    }
+}
+.boton-hero:active {
+    transform: scale(0.94);
+    background-color: var(--azul-active);
+}
+.niveles-destacados {
+    padding: 48px max(20px, 5vw) 56px;
+    background-color: #F1F3F5;
+   
+}
+.seccion-intro {
+    margin: 0 auto 28px;
+    text-align: center;
+}
+.seccion-intro h2,
+.presentacion-editorial h2 {
+    margin: 0 0 10px;
+    color: var(--azul);
+    font-size: 2.8rem;
+}
+.seccion-intro p,
+.presentacion-editorial p {
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.6;
+}
+.niveles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+.nivel-card {
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    color: var(--azul);
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(29, 53, 87, 0.12);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nivel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(29, 53, 87, 0.18);
+}
+.nivel-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+.nivel-card-contenido {
+    display: grid;
+    gap: 8px;
+    padding: 18px;
+    font-size: 1.5rem;
+}
+.nivel-card-contenido strong {
+    font-size: 1.8rem;
+}
+.nivel-card-flecha {
+    justify-self: end;
+    color: #E87524;
+    font-size: 2.4rem;
+    line-height: 1;
+}
+.presentacion-editorial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 48px 20px 56px;
+    text-align: center;
+}
+.presentacion-editorial p {
+    max-width: 760px;
+}
+.presentacion-editorial a {
+    color: var(--azul);
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-underline-offset: 4px;
+}
+.pie-pagina {
+    padding: 38px max(20px, 5vw) 0;
+    background-color: var(--azul);
+    color: var(--blanco);
+    text-align: left;
+}
+.pie-columnas {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+    gap: 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+.pie-columna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.pie-columna h2 {
+    margin: 0 0 5px;
+    font-size: 1.8rem;
+}
+.pie-columna p,
+.pie-columna a {
+    margin: 0;
+    color: var(--blanco);
+    font-size: 1.4rem;
+    line-height: 1.5;
+}
+.pie-columna a {
+    text-decoration: none;
+}
+.pie-columna a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Redes sociales centradas */
+.pie-redes {
+    align-items: center;
+    text-align: center;
+}
+.pie-redes .pie-contacto-item {
+    justify-content: center;
+}
+
+.pie-contacto-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.pie-icono {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+.pie-marca img {
+    display: block;
+    width: min(100%, 190px);
+    height: auto;
+    background: transparent;
+}
+
+.pie-inferior {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 14px 0;
+    text-align: center;
+}
+.pie-inferior p {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.btn-whatsapp {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: #FFFFFF;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.icono-whatsapp {
+    width: 28px;
+    height: 28px;
+}
+
+@media (max-width: 900px) {
+    .pie-columnas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .pie-divisor {
+        display: block;
+    }
+}
+/* Animación para abrir el menú */
+@keyframes abrirMenu {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+/* Animación para cerrar el menú */
+@keyframes cerrarMenu {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95) translateY(-8px);
+    }
+}
+/* Transición al cambiar entre dispositivo móvil y PC */
+@media screen and (min-width: 768px) {
+    .menu-desplegable,
+    .fondo-menu,
+    .titulo-menu,
+    .contacto-menu {
+        display: none;
+    }
+
+    .menu-lateral {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        padding: 12px 32px;
+        opacity: 1;
+        transform: translateX(0);
+        z-index: 1000;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.35s ease,
+                    width 0.4s ease,
+                    padding 0.4s ease,
+                    top 0.4s ease,
+                    left 0.4s ease;
+    }
+
+    .enlaces-menu {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        gap: clamp(20px, 6vw, 80px);
+    }
+
+    .enlaces-menu a {
+        font-size: 1.6rem;
+        padding: 10px 18px;
+        white-space: nowrap;
+    }
+
+    body {
+        transition: padding-top 0.35s ease;
+    }
+}
+/* Media Queries para tablets y laptops (768px) */
+@media screen and (min-width: 768px) {
+    .encabezado { padding: 15px 25px; }
+    .hero-imagen { height: min(34vw, 380px); object-fit: cover; }
+    .hero-acciones { padding: 36px 20px 44px; }
+    .hero-acciones h1 { font-size: 3.6rem; }
+    .boton-hero { min-width: 220px; font-size: 1.6rem; padding: 14px 28px; }
+    .nivel-card img { height: 220px; }
+}
+/* Media Queries para pantallas más grandes (1024px) */
+@media screen and (min-width: 1024px) {
+    body {
+        min-height: 100vh;
+        background-image: url("Fondo_2.png");
+        background-position: center top;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+
+    .encabezado { padding: 18px 40px; }
+    .menu-desplegable { left: 30px; }
+    .menu { font-size: 2.5rem; border-radius: 14px; }
+    .opciones-menu { min-width: 220px; }
+    .hero-acciones h1 { font-size: 4.2rem; }
+    .boton-hero { width: 250px; font-size: 1.7rem; border-radius: 14px; }
+
+    .niveles-grid {
+        max-width: 1140px;
+        margin: 0 auto;
+        gap: 28px;
+    }
+
+    .nivel-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 22px;
+        gap: 16px;
+        box-sizing: border-box;
+    }
+
+    .nivel-card img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: clamp(220px, 22vw, 290px);
+        margin: 0 auto;
+        object-fit: contain;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .niveles-destacados { padding: 36px 18px 42px; }
+    .niveles-grid { grid-template-columns: 1fr; gap: 16px; }
+    .nivel-card {
+        display: grid;
+        grid-template-columns: minmax(110px, 38%) 1fr;
+        align-items: stretch;
+    }
+    .nivel-card img { height: 100%; min-height: 145px; }
+    .nivel-card-contenido { align-content: center; padding: 14px; }
+    .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    .pie-marca img { width: min(100%, 150px); }
+}
+
+@media screen and (max-width: 420px) {
+    .pie-columnas { grid-template-columns: 1fr; gap: 24px; }
+}
